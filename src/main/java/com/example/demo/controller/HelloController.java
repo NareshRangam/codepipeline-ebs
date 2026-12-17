@@ -8,6 +8,6 @@ public class HelloController {
 
     @GetMapping("/docker")
     public String getMessage(){
-        return "hello docker";
+        return "hello jenkins";
     }
 }
