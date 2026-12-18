@@ -18,9 +18,21 @@ pipeline{
             }
         }
 
-        stage("deploy to container"){
+        stage("Build image"){
             steps{
-            deploy adapters: [tomcat9(alternativeDeploymentContext: '', credentialsId: 'ss', path: '', url: 'http://localhost:8585/')], contextPath: 'spring-app', war: '**/*.war'
+                script{
+                    bat 'docker build -t rangam24/spring-app:1 .'
+                }
+            }
+        }
+
+        stage("push to hub"){
+            steps{
+                 withCredentials([string(credentialsId: 'docker-cred-id', variable: 'docker-cred')]) {
+                bat 'docker login -u rangam24 -p ${docker-cred}'
+                bat 'docker push rangam24/spring-app:1'
+            }
+
             }
         }
     }
