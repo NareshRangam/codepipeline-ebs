@@ -28,11 +28,12 @@ pipeline{
 
         stage("push to hub"){
             steps{
+            script{
                  withCredentials([string(credentialsId: 'docker-cred-id', variable: 'docker-cred')]) {
                 bat 'docker login -u rangam24 -p ${docker-cred}'
                 bat 'docker push rangam24/spring-app:1'
             }
-
+}
             }
         }
     }
